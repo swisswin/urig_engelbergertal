@@ -90,3 +90,46 @@ document.addEventListener('DOMContentLoaded', function() {
         footerText.textContent = `© ${year} URIG ENGELBERGERTAL. Alle Rechte vorbehalten.`;
     }
 });
+
+// ================================
+// Click Header Logo
+// ================================
+    // Select all the elements we need
+    const triggerLogo = document.getElementById('trigger-logo');
+    const modal = document.getElementById('logo-modal');
+    const closeButton = document.getElementById('close-btn');
+    const modalLogo = document.getElementById('modal-logo-img');
+
+    // OPEN modal when clicking the header logo
+    triggerLogo.addEventListener('click', function(e) {
+      e.stopPropagation();  // Prevent event bubbling
+      modal.style.display = 'flex';
+    });
+
+    // CLOSE modal when clicking the X button
+    closeButton.addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeModal();
+    });
+
+    // CLOSE modal when clicking OUTSIDE the logo (on dark overlay)
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // CLOSE modal on ESCAPE key press (accessibility)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Helper function to close the modal
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    // Sync modal logo with header logo source
+    modalLogo.src = triggerLogo.src;
